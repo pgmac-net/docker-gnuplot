@@ -16,6 +16,8 @@ jobs:
 
   build-n-push:
     needs: [slack-start]
+    # A failed start notification (this repo has no SLACK_BOT_TOKEN) must not stop the build.
+    if: ${{ !cancelled() }}
     # public-self-hosted: this public repo's builds run on the isolated public runners
     # (pgmac-net/homelabia#629). They have no docker daemon: the image is built by the rootless
     # buildkitd-public over TCP and pushed to macro.int.pgmac.net:5000, reachable only from the homelab.
